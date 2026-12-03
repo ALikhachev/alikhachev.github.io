@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+  <title>alikhachev.github.io</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='7' y='2' width='2' height='12' rx='1' fill='%23d9622b'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --ink: #1c1b19;
+      --muted: #8b877e;
+      --dot: rgba(28, 27, 25, 0.16);
+      --accent: #d9622b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111214;
+        --ink: #ecebe7;
+        --muted: #6f7178;
+        --dot: rgba(236, 235, 231, 0.13);
+        --accent: #f0834d;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* Dotted sheet that fades out towards the edges */
+    .sheet {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(var(--dot) 1px, transparent 1.5px);
+      background-size: 24px 24px;
+      background-position: center;
+      -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 0%, transparent 100%);
+              mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 0%, transparent 100%);
+    }
+
+    main {
+      position: relative;
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 0.6ch;
+      font-size: clamp(1rem, 0.8rem + 1vw, 1.375rem);
+      letter-spacing: 0.01em;
+      color: var(--muted);
+    }
+
+    .caret {
+      width: 2px;
+      height: 1.5em;
+      border-radius: 1px;
+      background: var(--accent);
+      animation: blink 1.15s steps(1, end) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    footer {
+      position: fixed;
+      inset: auto 0 0 0;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .caret { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet" aria-hidden="true"></div>
+
+  <main>
+    <p class="line">
+      <span class="caret" aria-hidden="true"></span>
+      <span>nothing here yet</span>
+    </p>
+  </main>
+
+  <footer>alikhachev.github.io</footer>
+</body>
+</html>
